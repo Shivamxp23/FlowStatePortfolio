@@ -31,17 +31,45 @@
   @font-face{font-family:"Sneak";src:url("assets/fonts/Sneak-Regular.woff2") format("woff2");font-weight:400;font-display:swap;}
   @font-face{font-family:"Sneak";src:url("assets/fonts/Sneak-Medium.woff2") format("woff2");font-weight:500;font-display:swap;}
   :root{
-    --paper:#FFFFFF; --ink:#0A0A0A; --muted:#8b8b8b; --red:#e0492a; --neon:#d8ff00;
+    --paper:#FFFFFF; --ink:#0A0A0A; --ink-secondary:#2a2a2a; --muted:#8b8b8b; --red:#e0492a; --neon:#d8ff00;
     --line:rgba(10,10,10,.12); --line-2:rgba(10,10,10,.06);
+    --card-bg:#0A0A0A; --card-fg:#FFFFFF; --card-sub:rgba(255,255,255,.82);
+    --grid-line:#fafafa; --ctl-bg:rgba(255,255,255,.82);
     --cell:14px; --gutter:56px; --maxw:1176px; --readw:34ch; --radius:26px;   /* spacing snapped to the 14px pixel grid */
     --mono:"SFMono-Regular",ui-monospace,Menlo,Consolas,monospace;
+  }
+  body.dark{
+    --paper:#0A0A0A; --ink:#F0F0F0; --ink-secondary:#D0D0D0; --muted:#888888;
+    --line:rgba(255,255,255,.14); --line-2:rgba(255,255,255,.06);
+    --card-bg:#141416; --card-fg:#FFFFFF; --card-sub:rgba(255,255,255,.82);
+    --grid-line:#141414; --ctl-bg:rgba(18,18,20,.85);
   }
   @media(max-width:680px){ :root{--gutter:28px;} }   /* 2 cells on mobile */
   *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
   html{scroll-behavior:smooth; overscroll-behavior:none;}
-  body{margin:0; overscroll-behavior:none; background:var(--paper); color:var(--ink); overflow-x:hidden; font-family:"Sneak","Helvetica Neue",Helvetica,Arial,sans-serif; font-weight:400; line-height:1.5; -webkit-font-smoothing:antialiased; font-feature-settings:"ss06" 1;}
+  body{margin:0; overscroll-behavior:none; background:var(--paper); color:var(--ink); overflow-x:hidden; font-family:"Sneak","Helvetica Neue",Helvetica,Arial,sans-serif; font-weight:400; line-height:1.5; -webkit-font-smoothing:antialiased; font-feature-settings:"ss06" 1; transition:background-color .3s ease, color .3s ease;}
   a{color:inherit;}
   .mono{font-family:var(--mono); font-size:11px; letter-spacing:.18em; text-transform:uppercase;}
+
+  /* ===== dark mode element overrides ===== */
+  body.dark .hhead{background:var(--paper);}
+  body.dark .ed p, body.dark .proc .ph .pd, body.dark .proc .dd, body.dark .slide.cs .d, body.dark .cta .meta, body.dark #shift p.s, body.dark #ai p.s{color:var(--ink-secondary);}
+  body.dark .two .c .smiley rect[fill="#0a0a0a"]{fill:#FFFFFF !important;}
+  body.dark .proc .dl .dn{background:#3b5bd9; color:#FFFFFF;}
+  body.dark .slide.cs .csm{border:1px solid var(--line);}
+  body.dark .slide.cs .csm.ph{background:var(--line-2); color:var(--muted);}
+  body.dark #tetris .tt-over{background:rgba(10,10,10,.92); color:var(--ink);}
+  body.dark #tetris .tt-score, body.dark #tetris .tt-over .ttl{color:var(--ink);}
+  body.dark .proc .pxline::before{background:repeating-linear-gradient(90deg,rgba(255,255,255,.14) 0 8px,transparent 8px 9px);}
+  body.dark .proc .pxline i{background:repeating-linear-gradient(90deg,#FFFFFF 0 8px,transparent 8px 9px);}
+  body.dark .cta .meta a{color:var(--ink); background:repeating-linear-gradient(90deg,var(--ink) 0 4px,transparent 4px 7px) left bottom/0% 3px no-repeat;}
+
+  /* ===== theme toggle button ===== */
+  .theme-toggle{position:fixed; top:16px; right:16px; z-index:100; display:inline-flex; align-items:center; gap:6px; padding:6px 12px; font-family:var(--mono); font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:var(--ink); background:var(--ctl-bg); border:1px solid var(--line); border-radius:8px; cursor:pointer; transition:background .2s, border-color .2s, color .2s, box-shadow .2s; backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);}
+  .theme-toggle:hover{border-color:var(--ink); box-shadow:0 2px 8px rgba(0,0,0,.12);}
+  .theme-toggle svg{width:13px; height:13px; flex:none;}
+  body.dark .theme-toggle .icon-sun{display:none;}
+  body.dark .theme-toggle .icon-moon{display:inline-block !important;}
 
   /* ===== pixel controls (cell / brush size) ===== */
   .pxctl{position:fixed; left:16px; bottom:16px; z-index:200; display:none; align-items:center; gap:5px;
@@ -359,7 +387,15 @@
 
 <canvas id="hero-kv" aria-hidden="true"></canvas>
 
+<button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" data-cursor-label="Theme">
+  <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m4.93 19.07 1.41-1.41"/><path d="m17.66 6.34 1.41-1.41"/></svg>
+  <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none;"><path d="M12 3a6 6 0 0 0 9 9 9 0 1 1-9-9Z"/></svg>
+  <span class="lbl mono" id="theme-text">Dark</span>
+</button>
+
 <div class="pxctl" id="pxctl">
+  <span class="lbl">Theme</span>
+  <button id="px-theme-btn" aria-label="Toggle theme" title="Toggle dark/light mode">◐</button>
   <span class="lbl">Cell</span>
   <button data-cell="22">L</button><button data-cell="14">M</button><button data-cell="9" class="on">S</button>
   <span class="lbl">Brush</span>
@@ -762,11 +798,11 @@
       for(var r=0;r<rows;r++)for(var c=0;c<cols;c++){ var dx=(c+.5)*cell-wv.x, dy=(r+.5)*cell-wv.y, dd=Math.sqrt(dx*dx+dy*dy), g=amp*Math.exp(-((dd-R)*(dd-R))*inv); if(g>0.02){ var id=r*cols+c; if(g>heat[id])heat[id]=g;
         if((r+0.5)*cell>hb.bottom && g>0.25 && dis[id]===0) dis[id]=0.45+hsh(c,r)*0.7; } } }
     sData=null;
-    ctx.save(); if(shake>0.01){ shake*=0.9; ctx.translate((Math.random()-0.5)*shake*20,(Math.random()-0.5)*shake*20); } else shake=0;
-    ctx.clearRect(-40,-40,W+80,H+80); ctx.fillStyle='#fff'; ctx.fillRect(-40,-40,W+80,H+80);
+    var isDark=document.body.classList.contains('dark');
+    ctx.clearRect(-40,-40,W+80,H+80); ctx.fillStyle=isDark?'#0A0A0A':'#fff'; ctx.fillRect(-40,-40,W+80,H+80);
     /* grid + field are document-aligned, so they scroll with the page instead of being pinned to the viewport */
     var sy=TOUCH?0:scrollY, off=sy-Math.floor(sy/cell)*cell, s=cell-1;   /* on touch, lock the field to the viewport so iOS momentum scroll cannot make it jitter */
-    ctx.strokeStyle='#fafafa'; ctx.lineWidth=1; ctx.beginPath();
+    ctx.strokeStyle=isDark?'#141414':'#fafafa'; ctx.lineWidth=1; ctx.beginPath();
     for(var gx=0;gx<=W;gx+=cell){ctx.moveTo(gx+.5,0);ctx.lineTo(gx+.5,H);}
     for(var gy=-off;gy<=H;gy+=cell){ctx.moveTo(0,gy+.5);ctx.lineTo(W,gy+.5);}
     ctx.stroke();
@@ -1024,9 +1060,9 @@
   });
   var io=new IntersectionObserver(function(es){ es.forEach(function(e){ items.forEach(function(o){ if(o.host===e.target)o.on=e.isIntersecting; }); }); },{threshold:0.02});
   items.forEach(function(o){ if(o.host) io.observe(o.host); });
-  function bg(o){ o.ctx.clearRect(0,0,o.w,o.h); if(/^(explore|generate|refine|scale|truth|skills|output|check)$/.test(o.kind)) return;   /* process + protocol visuals stay transparent so the page grid shows through */ o.ctx.fillStyle='#fff'; o.ctx.fillRect(0,0,o.w,o.h); }
-  function grid(o){ if(/^(explore|generate|refine|scale|truth|skills|output|check)$/.test(o.kind)) return;   /* no background grid on the process + protocol visuals */
-    var c=o.ctx; c.strokeStyle='#fafafa'; c.lineWidth=1; c.beginPath(); for(var x=0;x<=o.w;x+=14){c.moveTo(x+.5,0);c.lineTo(x+.5,o.h);} for(var y=0;y<=o.h;y+=14){c.moveTo(0,y+.5);c.lineTo(o.w,y+.5);} c.stroke(); }
+  function bg(o){ var isDark=document.body.classList.contains('dark'); o.ctx.clearRect(0,0,o.w,o.h); if(/^(explore|generate|refine|scale|truth|skills|output|check)$/.test(o.kind)) return; o.ctx.fillStyle=isDark?'#0A0A0A':'#fff'; o.ctx.fillRect(0,0,o.w,o.h); }
+  function grid(o){ var isDark=document.body.classList.contains('dark'); if(/^(explore|generate|refine|scale|truth|skills|output|check)$/.test(o.kind)) return;
+    var c=o.ctx; c.strokeStyle=isDark?'#141414':'#fafafa'; c.lineWidth=1; c.beginPath(); for(var x=0;x<=o.w;x+=14){c.moveTo(x+.5,0);c.lineTo(x+.5,o.h);} for(var y=0;y<=o.h;y+=14){c.moveTo(0,y+.5);c.lineTo(o.w,y+.5);} c.stroke(); }
   function px(c,x,y,col,a){ c.globalAlpha=(a==null?1:a); c.fillStyle=col; c.fillRect(Math.round(x/PX)*PX, Math.round(y/PX)*PX, PX-1, PX-1); }
   function explore(o){ var c=o.ctx,N=30,sp=o.hov?2.0:0.95; if(!o.st){ o.st=[]; for(var i=0;i<N;i++)o.st.push({x:rnd(i+1)*o.w,y:rnd(i+7)*o.h,a:rnd(i+3)*6.28,col:HEAT[i%4]}); }
     bg(o); grid(o);
@@ -1387,7 +1423,46 @@
     for(var m2=0;m2<pts.length;m2++) px(pts[m2][0],pts[m2][1],pts[m2][3],pts[m2][4]); ctx.globalAlpha=1; }
   var last=0; function loop(ts){ var dt=Math.min(40,ts-last); last=ts; if(!W){ size(); } else if(on){ t+=dt; draw(); } requestAnimationFrame(loop); }
   size(); if(W){ draw(); }   /* paint one frame immediately so it's there the moment it scrolls in */
-  requestAnimationFrame(loop);
+  })();
+</script>
+<script>
+/* Theme Toggle Management (Dark Mode) */
+(function(){
+  var themeBtn = document.getElementById('theme-toggle');
+  var themeText = document.getElementById('theme-text');
+  var pxThemeBtn = document.getElementById('px-theme-btn');
+
+  function setTheme(dark) {
+    if (dark) {
+      document.body.classList.add('dark');
+      if (themeText) themeText.textContent = 'Light';
+      localStorage.setItem('tn_theme', 'dark');
+    } else {
+      document.body.classList.remove('dark');
+      if (themeText) themeText.textContent = 'Dark';
+      localStorage.setItem('tn_theme', 'light');
+    }
+  }
+
+  var saved = localStorage.getItem('tn_theme');
+  if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+    setTheme(true);
+  } else {
+    setTheme(false);
+  }
+
+  if (themeBtn) {
+    themeBtn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      setTheme(!document.body.classList.contains('dark'));
+    });
+  }
+  if (pxThemeBtn) {
+    pxThemeBtn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      setTheme(!document.body.classList.contains('dark'));
+    });
+  }
 })();
 </script>
 </body>

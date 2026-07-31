@@ -10,8 +10,9 @@
 <title>TrueNorth · AI Agency</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
 <meta name="theme-color" content="#FFFFFF" />
-<link rel="icon" href="favicon.svg" type="image/svg+xml" />
-<link rel="apple-touch-icon" href="favicon.svg" />
+<link rel="icon" href="assets/favicon.ico" type="image/x-icon" />
+<link rel="shortcut icon" href="assets/favicon.ico" type="image/x-icon" />
+<link rel="apple-touch-icon" href="assets/favicon.ico" />
 <meta name="description" content="TrueNorth is an AI agency. We build websites, AI workflows, chatbots, voice agents, and virtual assistants." />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="TrueNorth" />
@@ -65,11 +66,13 @@
   body.dark .cta .meta a{color:var(--ink); background:repeating-linear-gradient(90deg,var(--ink) 0 4px,transparent 4px 7px) left bottom/0% 3px no-repeat;}
 
   /* ===== theme toggle button ===== */
-  .theme-toggle{position:fixed; top:16px; right:16px; z-index:100; display:inline-flex; align-items:center; gap:6px; padding:6px 12px; font-family:var(--mono); font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:var(--ink); background:var(--ctl-bg); border:1px solid var(--line); border-radius:8px; cursor:pointer; transition:background .2s, border-color .2s, color .2s, box-shadow .2s; backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);}
-  .theme-toggle:hover{border-color:var(--ink); box-shadow:0 2px 8px rgba(0,0,0,.12);}
-  .theme-toggle svg{width:13px; height:13px; flex:none;}
-  body.dark .theme-toggle .icon-sun{display:none;}
-  body.dark .theme-toggle .icon-moon{display:inline-block !important;}
+  .theme-toggle{position:absolute; top:20px; right:var(--gutter); z-index:10; width:36px; height:36px; display:inline-flex; align-items:center; justify-content:center; color:var(--ink); background:var(--paper); border:1px solid var(--line); border-radius:50%; cursor:pointer; transition:background .2s, border-color .2s, color .2s, transform .15s ease;}
+  .theme-toggle:hover{border-color:var(--ink); transform:scale(1.05);}
+  .theme-toggle svg{width:16px; height:16px; flex:none;}
+  body:not(.dark) .theme-toggle .icon-sun{display:none;}
+  body:not(.dark) .theme-toggle .icon-moon{display:inline-block !important;}
+  body.dark .theme-toggle .icon-sun{display:inline-block !important;}
+  body.dark .theme-toggle .icon-moon{display:none;}
 
   /* ===== pixel controls (cell / brush size) ===== */
   .pxctl{position:fixed; left:16px; bottom:16px; z-index:200; display:none; align-items:center; gap:5px;
@@ -387,12 +390,6 @@
 
 <canvas id="hero-kv" aria-hidden="true"></canvas>
 
-<button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" data-cursor-label="Theme">
-  <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m4.93 19.07 1.41-1.41"/><path d="m17.66 6.34 1.41-1.41"/></svg>
-  <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none;"><path d="M12 3a6 6 0 0 0 9 9 9 0 1 1-9-9Z"/></svg>
-  <span class="lbl mono" id="theme-text">Dark</span>
-</button>
-
 <div class="pxctl" id="pxctl">
   <span class="lbl">Theme</span>
   <button id="px-theme-btn" aria-label="Toggle theme" title="Toggle dark/light mode">◐</button>
@@ -407,6 +404,10 @@
 <main id="top">
   <section class="hero" id="hero">
     <div class="hhead">
+      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme" data-cursor-label="Theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m4.93 19.07 1.41-1.41"/><path d="m17.66 6.34 1.41-1.41"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
       <div class="hgrid">
         <h1 class="hl"><span class="ln"><span>AI,</span></span><span class="ln"><span>amplified.</span></span></h1>
         <div class="hcol">
@@ -470,21 +471,6 @@
     </section>
   </div>
 
-  <section class="proc" id="process">
-    <div class="wrap">
-      <div class="ph reveal">
-        <h2 data-blobarrow>Explore. Generate.<br/>Refine. Scale.</h2>
-        <div class="phx"><p class="pd">The machine makes the options, we make the calls. In practice that works out to roughly 60 percent exploring, 20 building, 20 refining.</p></div>
-      </div>
-      <div class="procflow reveal"><canvas id="procflow" aria-hidden="true"></canvas></div>
-      <div class="donuts reveal">
-        <div class="step"><div class="dl"><span class="dn">01</span><span class="dt">Explore</span></div><p class="dd">We can go further than we used to, and faster: interactions and shader code, not just static layouts.</p><span class="pxline" aria-hidden="true"><i></i></span></div>
-        <div class="step"><div class="dl"><span class="dn">02</span><span class="dt">Generate</span></div><p class="dd">It rarely lands first try, so we curate and keep tuning the prompt and the inputs until it does.</p><span class="pxline" aria-hidden="true"><i></i></span></div>
-        <div class="step"><div class="dl"><span class="dn">03</span><span class="dt">Refine</span></div><p class="dd">We keep what's working, fix what isn't, and take it the rest of the way.</p><span class="pxline" aria-hidden="true"><i></i></span></div>
-        <div class="step"><div class="dl"><span class="dn">04</span><span class="dt">Scale</span></div><p class="dd">Once something works, it becomes a system we can reuse.</p><span class="pxline" aria-hidden="true"><i></i></span></div>
-      </div>
-    </div>
-  </section>
 
   <div class="sheet">
     <section class="ed" id="protocol">
@@ -1447,7 +1433,7 @@
   }
 
   var saved = localStorage.getItem('tn_theme');
-  if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+  if (saved === 'dark') {
     setTheme(true);
   } else {
     setTheme(false);

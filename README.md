@@ -1,6 +1,6 @@
-# TrueNorth — AI Agency Website
+# FlowState — AI Agency Website
 
-A high-performance, single-page website for **TrueNorth**, an AI Agency specializing in website development, AI workflows, chatbots, voice agents, and virtual assistants. Featuring a pixel-grid design system with interactive generative visuals.
+A high-performance, single-page website for **FlowState**, an AI Agency specializing in website development, AI workflows, chatbots, voice agents, and virtual assistants. Featuring a pixel-grid design system with interactive generative visuals.
 
 ## 🚀 Services Featured
 

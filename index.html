@@ -208,6 +208,9 @@
   #blogs .sl-arrow{top:calc(var(--cell)*3 + 131px);}
   #lab{padding-bottom:calc(var(--cell)*2.5);}
   #blogs{padding-top:calc(var(--cell)*2);}
+  #blogs .ch{flex-direction:column; align-items:flex-start; gap:var(--cell);}
+  #blogs .ch .hint{text-decoration:none; transition:color .2s ease;}
+  #blogs .ch .hint:hover{color:var(--ink);}
   /* placeholder media (drop a real clip in later) */
   .slide.cs .csm.ph{display:flex; align-items:center; justify-content:center; flex-direction:column; gap:9px; background:#ececec; color:#9a9a9a;}
   .slide.cs .csm.ph .pi{font-size:23px; line-height:1;}
@@ -522,7 +525,7 @@
   </section>
 
   <section class="caro" id="blogs">
-    <div class="ch reveal"><h2>Blogs</h2><a class="hint mono" href="https://substack.com/@tokenbytoken30/posts" target="_blank" rel="noopener" style="text-decoration:none">Token By Token ↗</a></div>
+    <div class="ch reveal"><h2>Blogs</h2><a class="hint mono" href="https://substack.com/@tokenbytoken30/posts" target="_blank" rel="noopener">Token By Token ↗</a></div>
     <div class="track-wrap" data-slider><div class="track">
       <a class="slide cs" href="https://tokenbytoken30.substack.com/p/your-ai-agent-has-your-bank-password" target="_blank" rel="noopener"><div class="csm"><img src="assets/blogs/bank-password.png" alt="Your AI Agent Has Your Bank Password. Your Bank Can't Tell It's Not You."/></div><p class="t">Your AI Agent Has Your Bank Password. Your Bank Can't Tell It's Not You.</p><p class="d">Customers handed their bank passwords to AI agents. Now banks can't tell who is logging in.</p><div class="tags"><span class="claude">AI Agents</span><span class="weave">Security</span><span class="framer">Nov 6</span></div></a>
       <a class="slide cs" href="https://tokenbytoken30.substack.com/p/ai-cloned-photoshops-menus-cloning" target="_blank" rel="noopener"><div class="csm"><img src="assets/blogs/cloned-photoshop.png" alt="AI Cloned Photoshop's Menus. Cloning Photoshop Is Another Matter."/></div><p class="t">AI Cloned Photoshop's Menus. Cloning Photoshop Is Another Matter.</p><p class="d">The surface copied in days. The decades underneath didn't.</p><div class="tags"><span class="comfy">Software</span><span class="weave">AI Craft</span><span class="framer">Oct 30</span></div></a>

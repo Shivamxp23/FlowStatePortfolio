@@ -153,10 +153,10 @@
   @media(min-width:860px){ .ed .wrap{display:grid; grid-template-columns:0.82fr 1.18fr; column-gap:calc(var(--cell)*6); row-gap:0; align-items:start;} .ed .head{margin:0;} }
   .ed .kick{color:var(--muted); margin:14px 0 0; font-size:10px;}
   .ed h2{font-size:clamp(26px,3.4vw,46px); line-height:1.06; letter-spacing:-.02em; font-weight:400; margin:0; max-width:16ch;}
-  .ed p{font-size:clamp(15px,1.15vw,18px); line-height:1.62; max-width:48ch; margin:0 0 1.05em; color:#2a2a2a; text-align:justify; text-align-last:left;}
+  .ed p{font-size:clamp(15px,1.15vw,18px); line-height:1.62; max-width:48ch; margin:0 0 1.05em; color:var(--ink-secondary); text-align:justify; text-align-last:left;}
   .ed p:last-child{margin-bottom:0;} .ed p.s{color:var(--muted); font-size:14px;} .ed strong{font-weight:500; color:var(--ink);}
   .ed .bullets{list-style:none; margin:-0.35em 0 1.05em; padding:0;}
-  .ed .bullets li{position:relative; padding-left:18px; margin:0.3em 0; font-size:clamp(15px,1.15vw,18px); line-height:1.55; color:#2a2a2a;}
+  .ed .bullets li{position:relative; padding-left:18px; margin:0.3em 0; font-size:clamp(15px,1.15vw,18px); line-height:1.55; color:var(--ink-secondary);}
   .ed .bullets li::before{content:""; position:absolute; left:0; top:0.62em; width:5px; height:5px; background:var(--ink);}
   .two{display:grid; grid-template-columns:1fr; gap:calc(var(--cell)*2); max-width:none; margin:calc(var(--cell)*3.5) 0;}   /* more breathing room above + below the smileys */
   @media(min-width:560px){ .two{grid-template-columns:1fr 1fr;} }
@@ -169,7 +169,7 @@
   .sm-heart{position:absolute; z-index:6; pointer-events:none; animation:smHeart 1s ease-out forwards;}
   @keyframes smHeart{0%{opacity:0; transform:translate(-50%,0) scale(.5)}14%{opacity:1}100%{opacity:0; transform:translate(-50%,-72px) scale(1.1)}}
   .ed .wrap > .reveal:not(.head) > p{max-width:none;}   /* two-column sections: right-column text fills the column, same width as the .two smiley grid */
-  #shift p.s, #ai p.s{font-size:clamp(15px,1.15vw,18px); color:#2a2a2a;}   /* match size + color of the body paragraph above */
+  #shift p.s, #ai p.s{font-size:clamp(15px,1.15vw,18px); color:var(--ink-secondary);}   /* match size + color of the body paragraph above */
 
   /* ===== pull quote ===== */
   .quote{padding:clamp(80px,14vh,180px) var(--gutter); background:var(--ink); color:var(--paper); border-radius:var(--radius); margin:0 8px;}
@@ -188,11 +188,11 @@
   .track-wrap.drag, .track-wrap.drag *{cursor:grabbing !important;}
   .track-wrap a{-webkit-user-drag:none;}
   .track-wrap{position:relative;}
-  .sl-arrow{position:absolute; top:calc(var(--cell)*3 + 175px); transform:translateY(-50%); z-index:6; width:42px; height:42px; border:0; background:var(--ink); color:#fff; display:none; align-items:center; justify-content:center; padding:0; cursor:pointer; transition:background .2s ease, opacity .25s ease;
+  .sl-arrow{position:absolute; top:calc(var(--cell)*3 + 175px); transform:translateY(-50%); z-index:6; width:42px; height:42px; border:0; background:var(--ink); color:var(--paper); display:none; align-items:center; justify-content:center; padding:0; cursor:pointer; transition:background .2s ease, color .2s ease, opacity .25s ease;
     clip-path:polygon(10px 0, calc(100% - 10px) 0, calc(100% - 10px) 5px, calc(100% - 5px) 5px, calc(100% - 5px) 10px, 100% 10px, 100% calc(100% - 10px), calc(100% - 5px) calc(100% - 10px), calc(100% - 5px) calc(100% - 5px), calc(100% - 10px) calc(100% - 5px), calc(100% - 10px) 100%, 10px 100%, 10px calc(100% - 5px), 5px calc(100% - 5px), 5px calc(100% - 10px), 0 calc(100% - 10px), 0 10px, 5px 10px, 5px 5px, 10px 5px, 10px 0);}   /* pixel-stepped corners to match the buttons */
   .sl-arrow.prev{left:16px;} .sl-arrow.next{right:16px;}
   .sl-arrow svg{width:18px; height:18px;}
-  .sl-arrow:hover{background:#3b5bd9;}   /* same blue hover as the buttons */
+  .sl-arrow:hover{background:#3b5bd9; color:#fff;}   /* same blue hover as the buttons */
   .sl-arrow[disabled]{opacity:0; pointer-events:none;}
   @media(hover:hover) and (pointer:fine){ .sl-arrow{display:flex;} }
   .track{display:flex; gap:28px; width:max-content; padding:0 max(var(--gutter), calc((100vw - var(--maxw)) / 2)); will-change:transform;}   /* aligned to the centred grid; gap leaves room for the hover frame */
@@ -218,7 +218,7 @@
   .slide.cs .csm.ph .pi{font-size:23px; line-height:1;}
   .slide.cs .csm.ph .pl{font-family:var(--mono); font-size:10px; letter-spacing:.18em; text-transform:uppercase;}
   .slide.cs .t{font-size:clamp(22px,2.2vw,30px); font-weight:500; letter-spacing:-.02em; margin:20px 0 0;}
-  .slide.cs .d{color:#2a2a2a; font-size:14.5px; line-height:1.5; margin:9px 26px 0; max-width:32ch;}
+  .slide.cs .d{color:var(--ink-secondary); font-size:14.5px; line-height:1.5; margin:9px 26px 0; max-width:32ch;}
   /* in-image hover tell: "view case study" reveal on the media, desktop only */
   .slide.cs .reveal-cta{display:none; position:absolute; inset:0; z-index:2;
     background:linear-gradient(to top, rgba(10,10,10,.8) 0, rgba(10,10,10,.8) 14px, rgba(10,10,10,.52) 14px, rgba(10,10,10,.52) 28px, rgba(10,10,10,.28) 28px, rgba(10,10,10,.28) 42px, rgba(10,10,10,.1) 42px, rgba(10,10,10,.1) 56px, rgba(10,10,10,0) 56px);   /* 4 stepped lines of black */
@@ -248,7 +248,7 @@
   .feat .flink:hover{border-color:#fff;}
   /* explainer lists */
   .ed .pts{list-style:none; margin:calc(var(--cell)*2) 0 0; padding:0;}
-  .ed .pts li{display:grid; grid-template-columns:auto 1fr; gap:var(--cell); align-items:baseline; padding:var(--cell) 0; border-top:1px solid var(--line); font-size:15px; line-height:1.5; color:#2a2a2a;}
+  .ed .pts li{display:grid; grid-template-columns:auto 1fr; gap:var(--cell); align-items:baseline; padding:var(--cell) 0; border-top:1px solid var(--line); font-size:15px; line-height:1.5; color:var(--ink-secondary);}
   .ed .pts li .n{color:var(--muted); white-space:nowrap;}
   .ed .pts li b{font-weight:500; color:var(--ink);}
   .ed .pts li:last-child{border-bottom:1px solid var(--line);}   /* close the list under L5 */
@@ -263,10 +263,10 @@
   .cta .meta a{color:var(--ink); text-decoration:none; background:repeating-linear-gradient(90deg,var(--ink) 0 4px,transparent 4px 7px) left bottom/0% 3px no-repeat; transition:background-size .45s cubic-bezier(.16,1,.3,1); padding-bottom:2px;}
   .cta .meta a:hover{background-size:100% 3px;}
   .cta .meta .near{color:var(--ink);}
-  .btn, .cta .ctabtn, .tt-again, .tt-teaser{position:relative; display:inline-flex; align-items:center; justify-content:center; text-decoration:none; font-size:clamp(15px,1.2vw,18px); font-weight:500; letter-spacing:-.01em; padding:16px 36px; background:var(--ink); color:#fff; transition:background .2s;
+  .btn, .cta .ctabtn, .tt-again, .tt-teaser{position:relative; display:inline-flex; align-items:center; justify-content:center; text-decoration:none; font-size:clamp(15px,1.2vw,18px); font-weight:500; letter-spacing:-.01em; padding:16px 36px; background:var(--ink); color:var(--paper); transition:background .2s, color .2s;
     clip-path:polygon(10px 0, calc(100% - 10px) 0, calc(100% - 10px) 5px, calc(100% - 5px) 5px, calc(100% - 5px) 10px, 100% 10px, 100% calc(100% - 10px), calc(100% - 5px) calc(100% - 10px), calc(100% - 5px) calc(100% - 5px), calc(100% - 10px) calc(100% - 5px), calc(100% - 10px) 100%, 10px 100%, 10px calc(100% - 5px), 5px calc(100% - 5px), 5px calc(100% - 10px), 0 calc(100% - 10px), 0 10px, 5px 10px, 5px 5px, 10px 5px, 10px 0);}   /* pixel-stepped corners, no side nubs (like the slider arrows) */
   .cta .ctabtn{margin-top:38px;}
-  .btn:hover, .cta .ctabtn:hover, .tt-again:hover, .tt-teaser:hover{background:#3b5bd9;}   /* colour change on hover (no position shift) */
+  .btn:hover, .cta .ctabtn:hover, .tt-again:hover, .tt-teaser:hover{background:#3b5bd9; color:#fff;}   /* colour change on hover (no position shift) */
   .btn .lbl, .cta .ctabtn .lbl, .tt-again .lbl, .tt-teaser .lbl{position:relative; z-index:2;}
   .btn .pxfx, .cta .ctabtn .pxfx, .tt-again .pxfx, .tt-teaser .pxfx{position:absolute; inset:0; z-index:1; display:grid; pointer-events:none;}
   footer{position:relative; z-index:2; height:calc(var(--cell)*9); background:transparent; overflow:hidden; cursor:pointer; transition:height .55s cubic-bezier(.16,1,.3,1);}   /* transparent so the cursor blob field shows behind the skyline */
@@ -284,11 +284,11 @@
   #tetris .tt-score{position:absolute; top:18px; left:22px; font-size:clamp(15px,2vw,22px); letter-spacing:.08em; color:var(--ink);}
   #tetris .tt-hint{position:absolute; left:50%; bottom:22px; transform:translateX(-50%); text-align:center; font-size:11px; line-height:1.7; color:var(--muted); letter-spacing:.02em;}
   #tetris .tt-pad{position:absolute; right:20px; bottom:20px; display:grid; grid-template-columns:repeat(2,44px); gap:8px; pointer-events:auto;}
-  #tetris .tt-pad button, #tetris .tt-close{border:0; background:#fff; color:var(--ink); cursor:pointer; display:grid; place-items:center; pointer-events:auto; box-shadow:0 2px 12px rgba(10,10,10,.14); transition:background .15s, color .15s;
+  #tetris .tt-pad button, #tetris .tt-close{border:0; background:var(--paper); color:var(--ink); cursor:pointer; display:grid; place-items:center; pointer-events:auto; box-shadow:0 2px 12px rgba(10,10,10,.14); transition:background .15s, color .15s;
     clip-path:polygon(8px 0, calc(100% - 8px) 0, calc(100% - 8px) 4px, calc(100% - 4px) 4px, calc(100% - 4px) 8px, 100% 8px, 100% calc(100% - 8px), calc(100% - 4px) calc(100% - 8px), calc(100% - 4px) calc(100% - 4px), calc(100% - 8px) calc(100% - 4px), calc(100% - 8px) 100%, 8px 100%, 8px calc(100% - 4px), 4px calc(100% - 4px), 4px calc(100% - 8px), 0 calc(100% - 8px), 0 8px, 4px 8px, 4px 4px, 8px 4px, 8px 0);}
   #tetris .tt-pad button svg, #tetris .tt-close svg{width:18px; height:18px; display:block;}
   #tetris .tt-pad button{width:44px; height:44px;}
-  #tetris .tt-pad button:hover, #tetris .tt-close:hover{background:var(--ink); color:#fff;}   /* white -> invert to black on hover */
+  #tetris .tt-pad button:hover, #tetris .tt-close:hover{background:var(--ink); color:var(--paper);}   /* invert on hover */
   #tetris .tt-close{position:absolute; top:18px; right:20px; width:38px; height:38px; z-index:6;}   /* above the game-over panel so you can still exit */
   /* game-over panel: HTML over the board, styled like the rest of the site */
   #tetris .tt-over{position:absolute; inset:0; z-index:5; display:none; flex-direction:column; align-items:center; justify-content:center; gap:14px; text-align:center; pointer-events:auto; background:rgba(255,255,255,.86); -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px); animation:ttOver .3s ease both;}
@@ -532,7 +532,7 @@
   </div>
 
   <section class="caro" id="lab">
-    <div class="ch reveal" style="flex-direction:column; align-items:flex-start; gap:calc(var(--cell)*1.5)"><h2 style="max-width:18ch" data-blobarrow>The tools are everywhere. The judgment isn't.</h2><p style="max-width:62ch; margin:0; color:#2a2a2a; font-size:clamp(15px,1.15vw,18px); line-height:1.62">AI made our designers faster. The craft isn't new, but the speed is. A designer can now build working interactions, motion, and shader code directly, which lets us take your project somewhere a template never could.</p></div>
+    <div class="ch reveal" style="flex-direction:column; align-items:flex-start; gap:calc(var(--cell)*1.5)"><h2 style="max-width:18ch" data-blobarrow>The tools are everywhere. The judgment isn't.</h2><p style="max-width:62ch; margin:0; color:var(--ink-secondary); font-size:clamp(15px,1.15vw,18px); line-height:1.62">AI made our designers faster. The craft isn't new, but the speed is. A designer can now build working interactions, motion, and shader code directly, which lets us take your project somewhere a template never could.</p></div>
   </section>
 
   <section class="caro" id="blogs">

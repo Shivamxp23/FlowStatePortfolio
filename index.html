@@ -54,7 +54,7 @@
 
   /* ===== dark mode element overrides ===== */
   body.dark .hhead{background:var(--paper);}
-  body.dark .ed p, body.dark .proc .ph .pd, body.dark .proc .dd, body.dark .slide.cs .d, body.dark .cta .meta, body.dark #shift p.s, body.dark #ai p.s, body.dark #lab .ch p{color:var(--ink-secondary);}
+  body.dark .ed p, body.dark .ed .bullets li, body.dark .ed .pts li, body.dark .proc .ph .pd, body.dark .proc .dd, body.dark .slide.cs .d, body.dark .cta .meta, body.dark #shift p.s, body.dark #ai p.s, body.dark #lab .ch p{color:var(--ink-secondary);}
   body.dark .slide.cs .tags .framer{--c:#232328;}
   body.dark .two .c .smiley rect[fill="#0a0a0a"]{fill:#FFFFFF !important;}
   body.dark .proc .dl .dn{background:#3b5bd9; color:#FFFFFF;}
@@ -155,6 +155,9 @@
   .ed h2{font-size:clamp(26px,3.4vw,46px); line-height:1.06; letter-spacing:-.02em; font-weight:400; margin:0; max-width:16ch;}
   .ed p{font-size:clamp(15px,1.15vw,18px); line-height:1.62; max-width:48ch; margin:0 0 1.05em; color:#2a2a2a; text-align:justify; text-align-last:left;}
   .ed p:last-child{margin-bottom:0;} .ed p.s{color:var(--muted); font-size:14px;} .ed strong{font-weight:500; color:var(--ink);}
+  .ed .bullets{list-style:none; margin:-0.35em 0 1.05em; padding:0;}
+  .ed .bullets li{position:relative; padding-left:18px; margin:0.3em 0; font-size:clamp(15px,1.15vw,18px); line-height:1.55; color:#2a2a2a;}
+  .ed .bullets li::before{content:""; position:absolute; left:0; top:0.62em; width:5px; height:5px; background:var(--ink);}
   .two{display:grid; grid-template-columns:1fr; gap:calc(var(--cell)*2); max-width:none; margin:calc(var(--cell)*3.5) 0;}   /* more breathing room above + below the smileys */
   @media(min-width:560px){ .two{grid-template-columns:1fr 1fr;} }
   .two .c{text-align:center;} .two .c .l{color:var(--muted); margin-bottom:7px;} .two .c p{font-size:14px; margin:0; text-wrap:balance; text-align:center; text-align-last:center;}
@@ -451,7 +454,15 @@
       <div class="wrap">
         <div class="head reveal"><h2>Built on the belief that AI should work for you.</h2><p class="kick mono">Who we are</p></div>
         <div class="reveal">
-          <p>FlowState is an AI agency that doesn't chase hype. We do five things: website development, AI workflows, chatbots, voice agents, and virtual assistants. Every project ships solving a problem your team hits every week.</p>
+          <p>FlowState is an AI agency that doesn't chase hype. We do five things:</p>
+          <ul class="bullets">
+            <li>Website development</li>
+            <li>AI workflows</li>
+            <li>Chatbots</li>
+            <li>Voice agents</li>
+            <li>Virtual assistants</li>
+          </ul>
+          <p>Every project ships solving a problem your team hits every week.</p>
           <p>We started because we saw the same story playing out everywhere: businesses buying AI tools they couldn't use, demos that never shipped, and consultants who left before anything worked. So we decided to be the team that stays until it does.</p>
           <p class="s">One team, end to end, from strategy through to a system that runs on its own.</p>
         </div>

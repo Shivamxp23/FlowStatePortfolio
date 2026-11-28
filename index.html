@@ -67,9 +67,10 @@
   body.dark .cta .meta a{color:var(--ink); background:repeating-linear-gradient(90deg,var(--ink) 0 4px,transparent 4px 7px) left bottom/0% 3px no-repeat;}
 
   /* ===== theme toggle button ===== */
-  .theme-toggle{position:absolute; top:20px; right:var(--gutter); z-index:10; width:36px; height:36px; display:inline-flex; align-items:center; justify-content:center; color:var(--ink); background:var(--paper); border:1px solid var(--line); border-radius:50%; cursor:pointer; transition:background .2s, border-color .2s, color .2s, transform .15s ease;}
+  .theme-toggle{position:absolute; top:12px; right:12px; z-index:10; width:34px; height:34px; display:inline-flex; align-items:center; justify-content:center; color:var(--ink); background:var(--paper); border:1px solid var(--line); border-radius:50%; cursor:pointer; transition:background .2s, border-color .2s, color .2s, transform .15s ease;}
   .theme-toggle:hover{border-color:var(--ink); transform:scale(1.05);}
-  .theme-toggle svg{width:16px; height:16px; flex:none;}
+  .theme-toggle svg{width:15px; height:15px; flex:none;}
+  @media(max-width:680px){ .theme-toggle{top:10px; right:10px; width:32px; height:32px;} }
   body:not(.dark) .theme-toggle .icon-sun{display:none;}
   body:not(.dark) .theme-toggle .icon-moon{display:inline-block !important;}
   body.dark .theme-toggle .icon-sun{display:inline-block !important;}

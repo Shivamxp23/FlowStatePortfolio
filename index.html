@@ -54,7 +54,8 @@
 
   /* ===== dark mode element overrides ===== */
   body.dark .hhead{background:var(--paper);}
-  body.dark .ed p, body.dark .proc .ph .pd, body.dark .proc .dd, body.dark .slide.cs .d, body.dark .cta .meta, body.dark #shift p.s, body.dark #ai p.s{color:var(--ink-secondary);}
+  body.dark .ed p, body.dark .proc .ph .pd, body.dark .proc .dd, body.dark .slide.cs .d, body.dark .cta .meta, body.dark #shift p.s, body.dark #ai p.s, body.dark #lab .ch p{color:var(--ink-secondary);}
+  body.dark .slide.cs .tags .framer{--c:#232328;}
   body.dark .two .c .smiley rect[fill="#0a0a0a"]{fill:#FFFFFF !important;}
   body.dark .proc .dl .dn{background:#3b5bd9; color:#FFFFFF;}
   body.dark .slide.cs .csm{border:1px solid var(--line);}
@@ -201,9 +202,12 @@
   .slide.cs .csm{position:relative; width:100%; height:350px; overflow:hidden; background:#0A0A0A;}   /* 25 cells tall, aligned to the pixel grid */
   .slide.cs .csm video, .slide.cs .csm img{width:100%; height:100%; object-fit:cover; display:block; pointer-events:none; transform:scale(1.14);}
   #work .slide.cs{width:min(84vw,364px);}   /* 26 grid cells wide so all 3 cards fit cleanly within the desktop grid */
-  #work .slide.cs .csm{height:auto; aspect-ratio:16/10; border:1px solid var(--line);}
-  #work .slide.cs .csm img{transform:none; object-position:center top;}
+  #work .slide.cs .csm, #blogs .slide.cs .csm{height:auto; aspect-ratio:16/10; border:1px solid var(--line);}
+  #work .slide.cs .csm img, #blogs .slide.cs .csm img{transform:none; object-position:center top;}
   #work .sl-arrow{top:calc(var(--cell)*3 + 114px);}
+  #blogs .sl-arrow{top:calc(var(--cell)*3 + 131px);}
+  #lab{padding-bottom:calc(var(--cell)*2.5);}
+  #blogs{padding-top:calc(var(--cell)*2);}
   /* placeholder media (drop a real clip in later) */
   .slide.cs .csm.ph{display:flex; align-items:center; justify-content:center; flex-direction:column; gap:9px; background:#ececec; color:#9a9a9a;}
   .slide.cs .csm.ph .pi{font-size:23px; line-height:1;}
@@ -515,11 +519,15 @@
 
   <section class="caro" id="lab">
     <div class="ch reveal" style="flex-direction:column; align-items:flex-start; gap:calc(var(--cell)*1.5)"><h2 style="max-width:18ch" data-blobarrow>The tools are everywhere. The judgment isn't.</h2><p style="max-width:62ch; margin:0; color:#2a2a2a; font-size:clamp(15px,1.15vw,18px); line-height:1.62">AI made our designers faster. The craft isn't new, but the speed is. A designer can now build working interactions, motion, and shader code directly, which lets us take your project somewhere a template never could.</p></div>
+  </section>
+
+  <section class="caro" id="blogs">
+    <div class="ch reveal"><h2>Blogs</h2><a class="hint mono" href="https://substack.com/@tokenbytoken30/posts" target="_blank" rel="noopener" style="text-decoration:none">Token By Token ↗</a></div>
     <div class="track-wrap" data-slider><div class="track">
-      <a class="slide cs" href="https://week.wild.plus/athens-26" target="_blank" rel="noopener"><div class="csm"><video src="assets/experiments/wild-week-athens.mp4" autoplay loop muted playsinline preload="metadata" style="transform:scale(1.5)"></video></div><p class="t">Wild Week Athens</p><p class="d">A complete event site in 1.5 weeks with 1.5 designers. Proof that taste is what makes the tools worth anything.</p><div class="tags"><span class="claude">Claude</span><span class="weave">Figma Weave</span><span class="framer">Framer</span></div></a>
-      <a class="slide cs" href="https://66.as.wild.tools" target="_blank" rel="noopener"><div class="csm"><video src="assets/experiments/very-fluffy.mp4" autoplay loop muted playsinline preload="metadata"></video></div><p class="t">Very fluffy</p><p class="d">We asked how fluffy we could make it. The answer: very.</p><div class="tags"><span class="claude">Claude</span><span class="comfy">Comfy</span></div></a>
-      <a class="slide cs" href="https://51.as.wild.tools" target="_blank" rel="noopener"><div class="csm"><video src="assets/experiments/active-heads.mp4" autoplay loop muted playsinline preload="metadata"></video></div><p class="t">Active heads</p><p class="d">Playing with Active Theory's activeframe library, pushed somewhere it wasn't meant to go.</p><div class="tags"><span class="claude">Claude</span><span class="weave">Figma Weave</span><span class="aframe">activeframe</span></div></a>
-      <a class="slide cs" href="https://wild.as/labs" target="_blank" rel="noopener"><div class="csm"><img src="assets/experiments/asset-pipeline.avif" alt="A reliable asset pipeline" /></div><p class="t">A reliable asset pipeline</p><p class="d">Turning generative chaos into a repeatable system, with a dither heatmap finish.</p><div class="tags"><span class="comfy">Comfy</span><span class="replit">Replit</span></div></a>
+      <a class="slide cs" href="https://tokenbytoken30.substack.com/p/your-ai-agent-has-your-bank-password" target="_blank" rel="noopener"><div class="csm"><img src="assets/blogs/bank-password.png" alt="Your AI Agent Has Your Bank Password. Your Bank Can't Tell It's Not You."/></div><p class="t">Your AI Agent Has Your Bank Password. Your Bank Can't Tell It's Not You.</p><p class="d">Customers handed their bank passwords to AI agents. Now banks can't tell who is logging in.</p><div class="tags"><span class="claude">AI Agents</span><span class="weave">Security</span><span class="framer">Nov 6</span></div></a>
+      <a class="slide cs" href="https://tokenbytoken30.substack.com/p/ai-cloned-photoshops-menus-cloning" target="_blank" rel="noopener"><div class="csm"><img src="assets/blogs/cloned-photoshop.png" alt="AI Cloned Photoshop's Menus. Cloning Photoshop Is Another Matter."/></div><p class="t">AI Cloned Photoshop's Menus. Cloning Photoshop Is Another Matter.</p><p class="d">The surface copied in days. The decades underneath didn't.</p><div class="tags"><span class="comfy">Software</span><span class="weave">AI Craft</span><span class="framer">Oct 30</span></div></a>
+      <a class="slide cs" href="https://tokenbytoken30.substack.com/p/the-future-we-were-shown-and-what" target="_blank" rel="noopener"><div class="csm"><img src="assets/blogs/future-shipped.png" alt="The Future We Were Shown and What was Actually Shipped"/></div><p class="t">The Future We Were Shown and What was Actually Shipped</p><p class="d">We spent sixty years watching this future. Some of it just shipped.</p><div class="tags"><span class="replit">Future of Work</span><span class="claude">AI Shift</span><span class="framer">Oct 5</span></div></a>
+      <a class="slide cs" href="https://tokenbytoken30.substack.com/p/please-keep-this-between-us-can-ai" target="_blank" rel="noopener"><div class="csm"><img src="assets/blogs/ai-secret.png" alt="Please Keep This Between Us: Can AI Keep a Secret?"/></div><p class="t">Please Keep This Between Us: Can AI Keep a Secret?</p><p class="d">What happens to our information when we talk to AI.</p><div class="tags"><span class="aframe">Privacy</span><span class="weave">AI Models</span><span class="framer">Aug 31</span></div></a>
     </div></div>
   </section>
 
@@ -925,7 +933,7 @@
     }
     track.querySelectorAll('a.slide').forEach(function(a){ a.addEventListener('click',function(e){ if(e.detail!==0) e.preventDefault(); }); });   /* pointer clicks navigate via pointerup; let keyboard (detail 0) use native nav */
     /* drop a "view ..." tell into each tile's image so the card reads as clickable on hover */
-    var ctaLabel = sl.closest('#lab') ? 'View experiment' : 'View website';
+    var ctaLabel = sl.closest('#blogs') ? 'Read post' : (sl.closest('#lab') ? 'View experiment' : 'View website');
     track.querySelectorAll('a.slide.cs .csm').forEach(function(m){
       var c=document.createElement('span'); c.className='reveal-cta'; m.appendChild(c);   /* gradient layer */
       var clip=document.createElement('span'); clip.className='rc-clip';

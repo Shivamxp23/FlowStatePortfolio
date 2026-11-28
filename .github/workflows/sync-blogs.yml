@@ -1,0 +1,45 @@
+name: Sync Substack Blogs
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+  repository_dispatch:
+    types: [substack-post]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-blogs
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Pillow for thumbnail normalization
+        run: python -m pip install --upgrade pillow
+
+      - name: Sync Token By Token RSS feed into index.html
+        run: python scripts/sync_substack.py
+
+      - name: Commit and push updated blog cards
+        run: |
+          if [ -n "$(git status --porcelain index.html assets/blogs)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add index.html assets/blogs
+            git commit -m "Sync new Token By Token Substack post(s)"
+            git push
+          else
+            echo "No new blog posts to commit."
+          fi
